@@ -172,7 +172,13 @@ jobs:
           android_version: ${{ inputs.android_version }}
           kernel_version: ${{ inputs.kernel_version }}
           os_patch_level: ${{ inputs.os_patch_level }}
-
+      - name: Pin 6.6.118 kernel source
+        if: inputs.version == 'android15-6.6' && inputs.sublevel == '118'
+        shell: bash
+        working-directory: ${{ github.workspace }}/kernel/common
+        run: |
+          git fetch -q --depth=1 https://android.googlesource.com/kernel/common e56cf6b09cca2151bcee244b3d334fb68685ff57
+          git reset --hard -q e56cf6b09cca2151bcee244b3d334fb68685ff57
       - name: Initialize Config Fragment
         uses: ./.github/actions/initialize-config-fragment
       - name: Spoof /proc/config.gz With Stock Config
